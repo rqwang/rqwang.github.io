@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>WHIRLab - Wang Research Lab</title>
+    <title>WHIRLab - Inverse Problems in Environmental Fluid Mechanics</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
@@ -25,7 +25,14 @@
     <link rel="stylesheet" href="css/aos.css">
 
     <link rel="stylesheet" href="css/style.css">
-    
+    <meta name="description" content="Research at WHIRLab, Rutgers: inverse problems in environmental fluid mechanics. We infer hidden sources, states, and parameters of environmental flows from sparse, indirect observations.">
+    <style>
+      .inverse-level { border-top: 3px solid #ff0000; padding: 1rem 0.25rem 0.5rem; height: 100%; }
+      .inverse-level h4 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+      .inverse-level p { font-size: 0.95rem; margin-bottom: 0; }
+      .inverse-problem { border-left: 3px solid #ff0000; padding-left: 0.75rem; margin-bottom: 1rem; color: #000; }
+    </style>
+
   </head>
   <body>
   
@@ -81,8 +88,8 @@
       <div class="container">
         <div class="row align-items-center justify-content-center">
           <div class="col-md-7 text-center" data-aos="fade-up">
-            <h1>Feeding Data and Incubating Intelligence through Physical Modeling</h1>
-            <p class="caption">AI • Advanced Sensing • Fluid Mechanics • Earth System Prediction</p>
+            <h1>Inverse Problems in Environmental Fluid Mechanics</h1>
+            <p class="caption">Observe • Model • Invert • Decide</p>
           </div>
         </div>
       </div>
@@ -92,7 +99,9 @@
         <div class="row align-items-center justify-content-center">
           <div class="col-md-10 text-left" data-aos="fade-up">
               <h3 class="site-section-heading text-center">Research Vision</h3>
-              My research advances Earth system prediction by uniting emerging sensing with AI-enhanced physical modeling. We develop next-generation sensors that break temporal–spatial limits and add new data dimensions—such as hyperspectral and 5G/optical-fiber signals—to fuel data-intensive models. In parallel, we create AI methods that extend physical modeling through innovative data mining, uncertainty quantification, and AI agents that interpret model outputs for decision making. Together, these innovations promote the understanding and prediction of complex environmental processes.
+              <p>Much of what matters in environmental flows cannot be measured directly: where a greenhouse gas plume came from, how deep a street is flooded, what mix of sediment a river is carrying, or which parameter values make a simulation match reality. What we can see are indirect traces—sparse, noisy signals from sensors, satellites, cameras, and models.</p>
+              <p>A forward model predicts effects from causes. An <strong>inverse problem</strong> runs the other way, from observed effects back to the causes. My research makes inversion the organizing principle of environmental fluid mechanics: we run physical and AI models backward from data to infer hidden sources, states, and parameters, and we ask how much the data can actually tell us. Such problems are usually ill-posed—many different causes can explain the same observations—so every estimate we produce comes with its uncertainty.</p>
+              <p>Everything else in the lab serves this goal. Sensing decides what can be recovered. Flow models supply the physics that links causes to observations. AI makes inversion fast enough to run in real time and clear enough to guide decisions.</p>
 <!--
               <h5>Thanks to Artificial Intelligence, we can extract a huge volume of data from the society and natural environment to an extraordinary level of details, velocity, and variety. However, it is still difficult to use the data to support decision-making. We believe the key is numerical modeling, which can effectively integrate data, transform data into information, and make predictions to guide decision making. Our research group aims to address two critical challenges to achieve the goal. <br><br>             
                   1) Data-Model Interface: how to enrich the big data source and develop a transforming interface to improve model reliability and accuracy. <br><br>             
@@ -102,11 +111,66 @@
         </div>
       </div>
       
+    <div class="site-section pb-0" id="methods" data-aos="fade">
+      <div class="container">
+        <div class="row justify-content-center mb-4">
+          <div class="col-md-10">
+            <h3 class="site-section-heading text-center">Inverse Methods</h3>
+            <p class="text-center">We study inversion at four levels. Each level is harder to pin down from data than the one before it.</p>
+          </div>
+        </div>
+        <div class="row justify-content-center mb-5">
+          <div class="col-md-10">
+            <div class="row">
+              <div class="col-sm-6 col-lg-3 mb-4">
+                <div class="inverse-level">
+                  <h4>States</h4>
+                  <p>What the flow is doing now: flood extent and depth, sediment concentration, temperature and rainfall fields.</p>
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-3 mb-4">
+                <div class="inverse-level">
+                  <h4>Sources &amp; parameters</h4>
+                  <p>Where something came from and the coefficients that make a model match reality: emission rates, roughness, mixing.</p>
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-3 mb-4">
+                <div class="inverse-level">
+                  <h4>Model structure</h4>
+                  <p>Which physics belong in the model at all, and which the data can actually distinguish.</p>
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-3 mb-4">
+                <div class="inverse-level">
+                  <h4>Model error</h4>
+                  <p>How wrong the model is, and how that error should be represented so that it does not bias what we infer.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-md-10">
+            <h4 class="mb-3">How we invert</h4>
+            <ul>
+              <li><strong>Data assimilation and identifiability</strong>: blending models with streaming observations, and testing how sensor loss or interference degrades what can be inferred: <a href="https://doi.org/10.1016/j.envsoft.2024.106250" target="_blank">Wu &amp; Wang (2025)</a>, <a href="https://doi.org/10.1109/DySPAN60163.2024.10632798" target="_blank">Golparvar et al. (2024)</a></li>
+              <li><strong>Surrogate-accelerated inversion and sensitivity analysis</strong>: reduced-order and machine-learning emulators that make thousands of model runs affordable: <a href="https://www.sciencedirect.com/science/article/pii/S0951832018315758" target="_blank">Li, Wang &amp; Jia (2020)</a></li>
+              <li><strong>AI-agent model calibration</strong>: LLM agents that read simulation output and steer the calibration of CFD models under tight computing budgets: Wang (APS DFD 2026)</li>
+              <li><strong>Image-to-world inversion</strong>: recovering real-world coordinates and water depth from a single photograph by georeferencing it onto terrain: <a href="https://doi.org/10.1016/j.cageo.2025.105915" target="_blank">Golparvar &amp; Wang (2025)</a></li>
+              <li><strong>Spectral inversion</strong>: retrieving sediment, algae, and water-quality properties from hyperspectral signatures: <a href="https://doi.org/10.3390/w16152184" target="_blank">Wang et al. (2024)</a></li>
+              <li><strong>Sparse reconstruction</strong>: recovering what the sensors missed, such as cloud-covered satellite pixels, using matrix factorization borrowed from recommender systems: <a href="https://doi.org/10.1016/j.jag.2022.102770" target="_blank">Wang (2022)</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="site-section" data-aos="fade">
       <div class="container">
         <div class="row mb-5">
             <div class="col-12 ">
               <h3 class="site-section-heading text-center">Themes</h3>
+              <p class="text-center">Each theme is organized around the inverse problem it solves.</p>
             </div>
           </div>
         <div class="row">
@@ -116,23 +180,27 @@
               <div class="image" style="background-image: url('images/sensing.jpeg');"></div>
               <div class="text">
                 <header>
-                  <h2>Intelligent Environmental Sensing</h2>
+                  <h2>Sensing for Inversion</h2>
                   <h3>From Quantum to Urban Scales</h3>
                 </header>
 
+                <p class="inverse-problem">
+                  <strong>Inverse problem:</strong> which observations make hidden quantities recoverable, and what is lost when sensors fail?
+                </p>
+
                 <p>
-                  We develop advanced sensing systems to observe and predict environmental processes across scales.
+                  An inversion can only recover what the data contain. We develop sensing systems that add new, information-rich observations of environmental processes across scales.
                 </p>
 
                 <ul>
-                  <li><strong>Hyperspectral imaging</strong> for sediment, soil, algae, and water quality monitoring: <a href="https://doi.org/10.3390/w16152184" target="_blank">Wang et al. (2024)</a></li>
-                  <li><strong>Satellite, 5G, and optical-fiber sensing</strong> for extreme weather and urban microclimate observation.</li>
-                  <li><strong>Quantum gravimetry</strong> for detecting subsurface and coastal hydrodynamic changes.</li>
-                  <li><strong>Impact of sensor failures and disruption</strong> on forecasting accuracy: <a href="https://doi.org/10.1016/j.envsoft.2024.106250" target="_blank">Wu & Wang (2025)</a>, <a href="https://doi.org/10.1109/DySPAN60163.2024.10632798" target="_blank">Golparvar et al. (2024)</a></li>
+                  <li><strong>Hyperspectral imaging</strong> to retrieve sediment, soil, algae, and water-quality properties from spectral signatures: <a href="https://doi.org/10.3390/w16152184" target="_blank">Wang et al. (2024)</a></li>
+                  <li><strong>Satellite, 5G, and optical-fiber sensing</strong> to infer extreme weather and urban microclimate from indirect signals.</li>
+                  <li><strong>Quantum gravimetry</strong> to infer subsurface and coastal hydrodynamic changes from minute gravity signals.</li>
+                  <li><strong>Sensor failure and disruption</strong>: how losing observations degrades forecasts and data assimilation: <a href="https://doi.org/10.1016/j.envsoft.2024.106250" target="_blank">Wu & Wang (2025)</a>, <a href="https://doi.org/10.1109/DySPAN60163.2024.10632798" target="_blank">Golparvar et al. (2024)</a></li>
                 </ul>
 
                 <p>
-                  These efforts build a connected environmental observation network to enhance predictive Earth system models.
+                  These efforts build an observation network designed around what models need to infer.
                 </p>
               </div>
             </div>  
@@ -141,22 +209,27 @@
               <div class="image" style="background-image: url('images/multiphase_plume.jpg');"></div>
               <div class="text">
                 <header>
-                    <h2>Environmental Flow Modeling</h2>
-                    <h3>Modeling Air, Water, Ice Dynamics with AI and CFD</h3>
+                    <h2>Source and Parameter Inversion in Environmental Flows</h2>
+                    <h3>Air, Water, and Ice Dynamics with AI and CFD</h3>
                   </header>
 
+                  <p class="inverse-problem">
+                    <strong>Inverse problem:</strong> where did it come from, how much was released, and which parameter values make the model match the field?
+                  </p>
+
                   <p>
-                    My research explores the physics of environmental flows—from greenhouse gas transport to sediment and ice–water interactions—through advanced modeling and AI integration.
+                    We build physics-based and AI-enhanced models of environmental flows—from greenhouse gas transport to sediment and ice–water interactions—and run them backward from observations to locate sources, calibrate uncertain parameters, and test which physics the data support.
                   </p>
 
                   <ul>
-                    <li><strong>AI–CFD modeling</strong> for greenhouse gas emission inversion using satellite imagery and autonomous underwater robots.</li>
-                    <li><strong>Multiphase flow studies</strong> of sediment transport and the ice–water boundary layer.</li>
+                    <li><strong>AI–CFD emission inversion</strong>: locating and quantifying greenhouse gas sources from satellite imagery and autonomous underwater robot surveys.</li>
+                    <li><strong>AI-agent model calibration</strong>: LLM agents that steer CFD calibration under tight computing budgets: Wang (APS DFD 2026)</li>
+                    <li><strong>Multiphase flow studies</strong> of sediment transport and the ice–water boundary layer, which provide the forward models that inversions depend on.</li>
                     <li><strong>Renewable energy impacts</strong> on marine and coastal systems, including turbine–animal interaction, sediment disturbance, noise propagation, and flooding or erosion risks: <a href="https://doi.org/10.48550/arXiv.2502.15161" target="_blank">Asok and Wang (2025)</a></li>
                   </ul>
 
                   <p>
-                    These studies reveal how natural and engineered systems interact across scales, advancing predictive models for environmental management and climate resilience.
+                    These studies connect the physics of natural and engineered flows to what can be inferred from observing them, advancing predictive models for environmental management and climate resilience.
                   </p>
               </div>
             </div>  
@@ -164,15 +237,22 @@
             <div class="site-block-half d-lg-flex">
               <div class="image" style="background-image: url('images/p_storm_surge.jpg');"></div>
               <div class="text">
-                <h2>AI-driven Disaster Resilience</h2>
+                <header>
+                  <h2>Flood Reconstruction and AI Decision Support</h2>
+                  <h3>From Indirect Evidence to Actionable Flood Maps</h3>
+                </header>
+
+              <p class="inverse-problem">
+                <strong>Inverse problem:</strong> how far and how deep is the water, inferred from photos, cameras, and posts that were never meant to be measurements?
+              </p>
 
               <p>
-                Coastal and urban regions face rising flood risks that disrupt infrastructure, damage property, threaten public health, and impose mounting economic and ecological costs. Our work develops AI-enhanced tools to observe, interpret, and predict these emerging flood hazards.
+                Coastal and urban regions face rising flood risks that disrupt infrastructure, damage property, threaten public health, and impose mounting economic and ecological costs. Our work develops AI-enhanced tools that reconstruct flood extent and depth from indirect evidence—social media, everyday photos, and street cameras—and turn the inferred picture into predictions and decisions.
               </p>
 
               <ul>
-                <li><strong>Social media–based flood observation</strong> using NLP and crowdsourced imagery to expand situational awareness: <a href="https://doi.org/10.1016/j.cageo.2017.11.008" target="_blank">Wang et al. (2018)</a></li>
-                <li><strong>Automated monoplotting and visual data mining</strong> to recover water extent and depth from everyday photos and cameras: <a href="https://doi.org/10.1016/j.cageo.2025.105915" target="_blank">Golparvar & Wang (2025)</a></li>
+                <li><strong>Social media–based flood observation</strong>: inferring where and when flooding occurs from text and crowdsourced imagery: <a href="https://doi.org/10.1016/j.cageo.2017.11.008" target="_blank">Wang et al. (2018)</a></li>
+                <li><strong>Automated monoplotting</strong>: an image-to-world inversion that recovers water extent and depth from a single everyday photo: <a href="https://doi.org/10.1016/j.cageo.2025.105915" target="_blank">Golparvar & Wang (2025)</a></li>
                 <li><strong>Real-time computer vision systems</strong> for street-level flood detection and monitoring: <a href="https://doi.org/10.1038/s41598-025-94791-8" target="_blank">Wang et al. (2025)</a>, <a href="https://doi.org/10.1080/20964471.2022.2123352" target="_blank">Wang & Ding (2023)</a></li>
                 <li><strong>Flood hazard simulation</strong> to create realistic flood scenarios and assess potential impacts: <a href="https://doi.org/10.1111/jfr3.13033" target="_blank">Bazzett et al. (2024)</a></li>
                 <li><strong>LLM-based explanation and decision support</strong> to translate flood model outputs into clear, actionable information for planners and emergency managers. <a href="https://doi.org/10.48550/arXiv.2403.03188" target="_blank">Martelo et al. (2025)</a></li>
@@ -186,13 +266,21 @@
             <div class="site-block-half d-lg-flex">
               <div class="image" style="background-image: url('https://ars.els-cdn.com/content/image/1-s2.0-S0021979721013473-ga1_lrg.jpg');"></div>
               <div class="text">
-              <h2>Fluid–Structure–Particle Interaction in Microfluidics</h2>
+                <header>
+                  <h2>Inverse Design in Microfluidics</h2>
+                  <h3>Fluid–Structure–Particle Interaction</h3>
+                </header>
+
+                <p class="inverse-problem">
+                  <strong>Inverse problem:</strong> which channel geometry and flow conditions will deliver a target capture performance?
+                </p>
+
                 <p>
                   Microfluidic devices offer powerful new ways to isolate and concentrate biological targets, from bacteria to algae. Their performance, however, is governed by complex interactions among fluid flow, deformable structures, and suspended particles—interactions that remain challenging to predict and optimize.
                 </p>
 
                 <p>
-                  My research develops advanced theoretical and computational models of fluid–structure–particle dynamics and integrates them with laboratory experiments to improve microfluidic device design and operation.
+                  My research develops theoretical and computational models of fluid–structure–particle dynamics, tests them against laboratory experiments, and uses them for inverse design: working backward from the performance a device needs to the design that achieves it.
                 </p>
 
                 <ul>
@@ -216,7 +304,7 @@
           <div class="col-lg-3">
             <div class="mb-5">
               <h3 class="footer-heading mb-4">About WHIRLab</h3>
-              <p>WHIRLab is supervised by Ruo-Qian Wang, Assistant Professor at the Department of Civil and Environmental Engineering, Rutgers, the State University of New Jersey.</p>
+              <p>WHIRLab studies inverse problems in environmental fluid mechanics. It is led by Ruo-Qian Wang, Associate Professor at the Department of Civil and Environmental Engineering, Rutgers, the State University of New Jersey.</p>
                              <p> Address: Richard Weeks Hall of Engineering, 500 Bartholomew Road, Piscataway, NJ 08854</p>
                  <p> Email: rq.wang@rutgers.edu</p>    
             </div>
